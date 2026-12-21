@@ -187,7 +187,9 @@ export type GroupInviteInfo = {
 export type WASendableProduct = Omit<proto.Message.ProductMessage.IProductSnapshot, 'productImage'> & {
     productImage: WAMediaUpload;
 };
-export type AnyRegularMessageContent = (({
+export type AnyRegularMessageContent = {
+    stickerPack: StickerPackOptions;
+} | (({
     text: string;
     linkPreview?: WAUrlInfo | null;
 } & Mentionable & Contextable & Editable) | AnyMediaMessageContent | {
@@ -350,4 +352,16 @@ export type MediaDecryptionKeyInfo = {
     macKey?: Uint8Array;
 };
 export type MinimalMessage = Pick<WAMessage, 'key' | 'messageTimestamp'>;
-//# sourceMappingURL=Message.d.ts.map
+//# sourceMappingURL=Message.d.ts.mapexport type StickerPackSticker = {
+    data: WAMediaUpload;
+    emojis?: string[];
+    accessibilityLabel?: string;
+};
+export type StickerPackOptions = {
+    name: string;
+    publisher: string;
+    cover: WAMediaUpload;
+    stickers: StickerPackSticker[];
+    description?: string;
+    packId?: string;
+};

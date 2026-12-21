@@ -65,3 +65,8 @@ npm i baileys-voip@0.1.2 node-datachannel    (FFmpeg needed to play audio)
     const player = createAudioPlayer()
     call.subscribe(player)
     player.play(createAudioResource('./hello.mp3'))
+
+
+# Sticker pack sending (ported from upstream)
+sock.sendMessage(jid, { stickerPack: { name, publisher, cover, stickers: [{ data, emojis }] } })
+Max 60 stickers, 1 MB each. Non-WebP input needs sharp. Also adds the missing sticker-pack media keys used by pack download.

@@ -29,3 +29,4 @@ export * from './offline-batch-requester.js';
 export * from './username.js';
 export * from './sticker-pack.js';
 //# sourceMappingURL=index.d.ts.map
+export * from './sticker-pack-send.js';
